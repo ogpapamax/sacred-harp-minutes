@@ -147,7 +147,7 @@ hr.sep{border:none;border-top:1px dashed var(--border);margin:14px 0}
   <button class="btn" onclick="addDock()">Add</button>
 </div></div>
 <footer class="foot">
-  <div>Utah Sacred Harp · build 2026-12-11.2</div>
+  <div>Utah Sacred Harp · build 2026-12-11.3</div>
   <div class="lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> — free to share and adapt with attribution</div>
   <div class="cred">Tune indexes adapted from <a href="https://minutes-tune-names.vercel.app">minutes-tune-names</a></div>
   <div class="cred">Vibe coded by Max Walker and <a href="https://lumo.proton.me">Lumo</a></div>
@@ -430,6 +430,22 @@ document.getElementById('fDuration').addEventListener('input', e=>{ state.durati
 document.getElementById('fHost').addEventListener('input', e=>{ state.host=e.target.value; save(); });
 
 load(); bookChipsInit(); render();
+/* iOS keyboard: visual viewport doesn't resize, so slide dock above it */
+const _dock = document.querySelector('.dockbar');
+if (window.visualViewport) {
+  const vv = window.visualViewport;
+  const kbShift = () => {
+    const overlap = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    _dock.style.transform = overlap > 0 ? `translateY(-${overlap}px)` : '';
+  };
+  vv.addEventListener('resize', kbShift);
+  vv.addEventListener('scroll', kbShift);
+}
+document.getElementById('dockEntry').addEventListener('focus', () => {
+  const last = document.querySelector('#entryList li:last-of-type');
+  if (last) setTimeout(() => last.scrollIntoView({block:'nearest', behavior:'smooth'}), 250);
+});
+
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }

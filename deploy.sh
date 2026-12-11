@@ -18,4 +18,4 @@ git commit -q -m "$MSG" 2>/dev/null || echo "nothing to commit"
 git remote remove origin 2>/dev/null || true
 git remote add origin "https://papamax:${GH_TOKEN}@github.com/${REPO}.git"
 git push -q -u origin main --force-with-lease || git push -q -u origin main
-echo "Pushed to ${REPO}. Pages will redeploy in 1-2 min: https://papamax.github.io/sacred-harp-minutes/"
+echo "Pushed to ${REPO}. Pages will redeploy in 1-2 min: https://ogpapamax.github.io/sacred-harp-minutes/"
