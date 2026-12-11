@@ -18,7 +18,14 @@ Current build: 2026-12-11.8 · sw cache v7
 - `singing-minutes.html` — THE ARTIFACT. Don't edit by hand anymore; edit src/ and rebuild.
 - `sw.js` — service worker, stale-while-revalidate
 - `test_html_smoke.py` — parses book/xref data out of the BUILT html (works on minified format)
-- `test_parser.py` — parser regression tests (Python port; JS harness ready for when node exists)
+- `test_parser.py` — parser regression tests (Python-port fallback)
+- `test_parser_harness.js` — parser tests against the REAL app.js under node (preferred)
+- `test_render.py` — headless-Chromium end-to-end render test (Playwright)
+
+Environment notes (this machine):
+- node v22 installed userland at `~/.local/opt/node` — add to PATH first:
+  `export PATH=~/.local/opt/node/bin:$PATH`
+- Playwright + Chromium installed for the render test: `python3 test_render.py`
 - `js_parse_check.py` — esprima syntax check of embedded JS
 - `publish/` — exactly what GitHub Pages serves (app + tests + books.json, index redirect, .nojekyll)
 - `publish/deploy.sh` — the update flow: `bash deploy.sh "commit message"` (needs `export GH_TOKEN=<PAT>`,
