@@ -1,5 +1,7 @@
 # Sacred Harp Singing Minutes App
 
+> **Assistant/new session: read `SESSION.md` first.** Human readers: start below.
+
 Single-file offline web app for taking minutes at shape-note singings.
 Utah Sacred Harp · CC BY-SA 4.0 · vibe coded by Max Walker and Lumo.
 
