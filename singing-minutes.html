@@ -150,7 +150,7 @@ hr.sep{border:none;border-top:1px dashed var(--border);margin:14px 0}
   <button class="btn" onclick="addDock()">Add</button>
 </div></div>
 <footer class="foot">
-  <div>Utah Sacred Harp · build 2026-12-11.5</div>
+  <div>Utah Sacred Harp · build 2026-12-11.6</div>
   <div class="lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> — free to share and adapt with attribution</div>
   <div class="cred">Tune indexes adapted from <a href="https://minutes-tune-names.vercel.app">minutes-tune-names</a></div>
   <div class="cred">Vibe coded by Max Walker and <a href="https://lumo.proton.me">Lumo</a></div>
@@ -415,8 +415,8 @@ function exportMd(){
 }
 function newSinging(){
   if(!confirm('Start a new singing? Current minutes are cleared (they stay saved in this browser until you clear it).')) return;
-  const keepDate = state.date, keepLoc = state.loc, keepBooks = state.books.slice();
-  state = {date:keepDate, loc:keepLoc, books:keepBooks, entries:[]};
+  const keepBooks = state.books.slice();
+  state = {date:'', loc:'', eventName:'', keyers:'', duration:'', host:'', books:keepBooks, entries:[]};
   render(); save();
 }
 function toast(msg){
