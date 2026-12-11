@@ -39,8 +39,8 @@ Current build: 2026-12-11.8 · sw cache v7
 
 ## Features
 - Book chips (tap one; change anytime for multi-book singings; tags SH/CB/CH/ShH/VPH shown constantly)
-- Parser: "25t Max" or "Max 25t", bare numbers, "Opener 146"/"Closer 178t" labels, "(Break)" rows,
-  name-only note rows; suffix leniency (25->25t when unambiguous); 1991-number habit via XREF91
+- Parser: "334 Max" or "Max 334", bare numbers, "Opener 146"/"Closer 178t" labels, "(Break)" rows,
+  name-only note rows; suffix leniency (bare 25 -> 25t/25b when unambiguous); 1991-number habit via XREF91
 - Autosave to localStorage (schema v2, migrates v1); entries survive crashes and offline use
 - Facebook post builder: intro (*Singing Name* — On DATE, N singers sang M songs in DURATION at LOCATION.
   Hosted by HOST; We sang from BOOKS; KEYERS keyed [keyers = pitch-setters]) + tagged minutes list; copy-all button

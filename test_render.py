@@ -12,7 +12,7 @@ CHECKLIST = """MANUAL RENDER CHECKLIST (run if automated test skipped):
 [ ] App loads, header + cards render
 [ ] Footer shows current build stamp
 [ ] Book chips: 5 books, tap toggles highlight
-[ ] Add "25t Max" -> appears in list with SH tag, tune name, leader
+[ ] Add "334 Max" -> appears in list with SH tag, tune name, leader
 [ ] Add "146" -> matched; add "zz" -> red error row with visible fix/delete buttons
 [ ] Add "(Break)" -> break row
 [ ] Delete (✕) removes an entry
@@ -39,8 +39,10 @@ def main():
         # build stamp present?
         stamp = page.locator(".foot").inner_text()
         assert "build " in stamp, stamp
-        # select a book (fresh state has none; resolve() needs one) — first chip = SH 2025
-        page.locator("#bookChips .chip").first.click()
+        # first run: SH 2025 is selected by default (build .10) — assert, then also toggle Cooper on
+        on = page.locator("#bookChips .chip.on")
+        assert on.count() == 1 and "Sacred Harp (2025)" in on.first.inner_text(), "default book not selected"
+        page.locator("#bookChips .chip").nth(1).click()  # add Cooper
         page.wait_for_timeout(100)
         # add entries via dock input
         for txt in ["45t Max", "146", "(Break)", "999", "note for later"]:
@@ -55,7 +57,7 @@ def main():
         assert page.locator("#entryList li.info").count() == 1, "missing note row"
         # break row present
         assert page.locator("#entryList li.brk").count() == 1, "missing break row"
-        # stats reflect 3 songs (146 + 25t; break excluded, zzz unmatched-but-counted?)
+        # stats reflect 3 songs (resolved + matched counts; break excluded)
         stats = page.locator("#stats").inner_text()
         assert "songs" in stats and "matched" in stats, stats
         # delete first entry via ✕

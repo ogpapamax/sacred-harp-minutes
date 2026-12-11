@@ -30,8 +30,8 @@ m._compile(src, 'app.js');
 m.exports.setBooks(['sh2025','cooper','ch2010','shen','vph']);
 
 const CASES = [
-    ["25t Max",        {key:"25t", name:"Max", label:null}],
-    ["Max 25t",        {key:"25t", name:"Max"}],
+    ["334 Max",        {key:"334", name:"Max", label:null}],
+    ["Max 334",        {key:"334", name:"Max"}],
     ["146",            {key:"146", name:null}],
     ["Opener 146",     {key:"146", label:"Opener"}],
     ["Closer 178t",    {key:"178t", label:"Closer"}],

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a1f2e">
+<title>Singing Minutes</title>
+<style>
+:root{
+  --bg:#f5f6fa; --card:#ffffff; --ink:#1c2333; --muted:#6b7280; --accent:#5b4bc4;
+  --accent2:#8b7ff0; --good:#2e7d32; --bad:#c62828; --badbg:#fdecea; --border:#e3e6ef;
+  --chip:#eef0f8; --chipon:#5b4bc4;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#14172b;--card:#1e2240;--ink:#eceefb;--muted:#9aa1bd;--accent:#8b7ff0;
+   --accent2:#a89bff;--good:#66bb6a;--bad:#ef5350;--badbg:#3a2230;--border:#2c3154;
+   --chip:#262b4d;--chipon:#8b7ff0}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+ background:var(--bg);color:var(--ink);padding-bottom:96px;min-height:100vh}
+header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+ padding:20px 16px 16px;position:sticky;top:0;z-index:10;border-radius:0 0 18px 18px}
+header h1{font-size:1.35rem;font-weight:700;letter-spacing:.3px}
+header .sub{font-size:.78rem;opacity:.85;margin-top:2px}
+main{max-width:720px;margin:0 auto;padding:14px 12px}
+@media(max-width:720px){header{position:static;border-radius:0;padding:12px 16px 10px}
+  header h1{font-size:1.2rem}header .sub{font-size:.72rem}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;
+ padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(20,25,60,.06)}
+.card h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:10px}
+label.fld{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin:8px 0 3px;text-transform:uppercase;letter-spacing:.4px}
+input[type=text],input[type=date],textarea{width:100%;font-size:1rem;padding:11px 12px;
+ border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--ink);
+ font-family:inherit}
+textarea{resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 14px;border-radius:999px;background:var(--chip);border:1.5px solid transparent;
+ font-size:.9rem;cursor:pointer;user-select:none;transition:.15s}
+.chip.on{background:var(--chipon);color:#fff;font-weight:600}
+.chip:active{transform:scale(.96)}
+.entrybox{display:flex;gap:8px;margin-top:6px}
+.entrybox input{flex:1;font-size:1.15rem}
+.btn{padding:12px 18px;border-radius:12px;border:none;background:var(--accent);color:#fff;
+ font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.small{padding:8px 12px;font-size:.85rem;border-radius:9px}
+.dockbar{position:fixed;bottom:0;left:0;right:0;background:var(--card);
+ border-top:1px solid var(--border);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:11}
+.dockbar .inner{max-width:720px;margin:0 auto;display:flex;gap:8px}
+.dockbar input{flex:1;font-size:1.15rem;padding:12px}
+.dockbar .btn{padding:12px 22px;font-size:1.05rem}
+ul.list{list-style:none}
+ul.list li{display:grid;grid-template-columns:minmax(4.5em,auto) 1fr auto;
+ column-gap:10px;align-items:baseline;
+ padding:8px 6px;border-bottom:1px solid var(--border);font-size:1rem;line-height:1.35}
+ul.list li:last-child{border-bottom:none}
+li.span{grid-template-columns:1fr auto}
+li .num,li .tune,li .name{text-align:left;justify-self:start}
+li a{justify-self:end;white-space:nowrap;color:var(--accent);text-decoration:none;padding:2px 8px;font-size:1.05rem;border-radius:8px}
+li.err a{color:#fff;background:var(--bad);font-weight:700}
+.num .booktag{margin-right:6px}
+.num{font-weight:700;white-space:nowrap}
+.num a{color:var(--muted);text-decoration:none;margin-left:6px;font-weight:400}
+.name{color:var(--muted)}
+li.err .num,li.err .name{color:var(--bad)}
+li.err{background:var(--badbg);border-radius:8px;padding-left:8px}
+li.dup{background:rgba(230,180,20,.10)}
+.booktag{font-size:.68rem;background:var(--chip);border-radius:5px;padding:1px 5px;color:var(--muted);vertical-align:middle}
+.stats{display:flex;gap:16px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+.stats b{color:var(--ink)}
+.introbox{background:var(--bg);border-radius:10px;padding:12px;font-size:.95rem;
+ line-height:1.5;white-space:pre-wrap;margin-top:8px}
+.toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);
+ background:var(--ink);color:var(--bg);padding:10px 22px;border-radius:999px;
+ font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:.95}
+.saved{font-size:.72rem;color:var(--muted);text-align:right;margin-top:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+details summary{cursor:pointer;font-size:.9rem;font-weight:600;color:var(--accent);padding:4px 0}
+details pre{background:var(--bg);padding:10px;border-radius:8px;font-size:.8rem;
+ white-space:pre-wrap;word-break:break-word;margin-top:8px;font-family:ui-monospace,Menlo,Consolas,monospace}
+hr.sep{border:none;border-top:1px dashed var(--border);margin:14px 0}
+.empty{color:var(--muted);font-style:italic;padding:8px 6px}
+.foot{text-align:center;padding:18px 12px calc(86px + env(safe-area-inset-bottom));color:var(--muted);font-size:.78rem}
+.foot .lic a, .foot .cred a{color:var(--accent);text-decoration:none;font-weight:600}
+.foot .lic a:hover, .foot .cred a:hover{text-decoration:underline}
+.cred{margin-top:4px;opacity:.85}
+.brk{background:var(--chip);border-radius:8px;padding-left:8px}
+.brk .name{font-style:italic}
+.info .num{color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>Singing Minutes</h1>
+  <div class="sub">Utah Sacred Harp — tap-and-go minutes for shape-note singings</div>
+</header>
+<main>
+  <section class="card">
+    <h2>Singing setup</h2>
+    <label class="fld">Date</label>
+    <input type="date" id="fDate">
+    <label class="fld">Singing name (optional)</label>
+    <input type="text" id="fEvent" placeholder="e.g. Friday Night Singing, Potluck Singing, All-Day Singing">
+    <label class="fld">Location</label>
+    <input type="text" id="fLoc" placeholder="e.g. All Saints Episcopal Church, Foothill Dr, Salt Lake City">
+    <label class="fld">Host (optional)</label>
+    <input type="text" id="fHost" placeholder="e.g. hosted by the Walker family">
+    <label class="fld">Keyers (who set the pitch, comma-separated)</label>
+    <input type="text" id="fKeyers" placeholder="e.g. Max Walker, Wendy Walker">
+    <label class="fld">Duration (optional)</label>
+    <input type="text" id="fDuration" placeholder="e.g. 2 hours">
+    <label class="fld">Books — tap to choose one; change anytime to sing from more</label>
+    <div class="chips" id="bookChips"></div>
+  </section>
+
+  <section class="card">
+    <h2>Minutes</h2>
+    <div class="entrybox">
+      <input type="text" id="quickEntry" placeholder="334 Max   or   Max 334" autocapitalize="words">
+      <button class="btn" onclick="addQuick()">Add</button>
+    </div>
+    <div class="saved" id="saveNote"></div>
+    <ul class="list" id="entryList"></ul>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="card">
+    <h2>Wrap-up</h2>
+    <div class="row">
+      <button class="btn" onclick="copyAll()">Copy Facebook post</button>
+      <button class="btn ghost" onclick="copyList()">Copy minutes list</button>
+      <button class="btn ghost" onclick="exportMd()">Export file</button>
+      <button class="btn ghost" onclick="newSinging()">New singing</button>
+    </div>
+    <details>
+      <summary>Preview</summary>
+      <pre id="preview"></pre>
+    </details>
+  </section>
+</main>
+<div class="dockbar"><div class="inner">
+  <input type="text" id="dockEntry" placeholder="334 Max …" autocapitalize="words" autocomplete="off">
+  <button class="btn" onclick="addDock()">Add</button>
+</div></div>
+<footer class="foot">
+  <div>Utah Sacred Harp · build __BUILD__</div>
+  <div class="lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> — free to share and adapt with attribution</div>
+  <div class="cred">Tune indexes adapted from <a href="https://minutes-tune-names.vercel.app">minutes-tune-names</a></div>
+  <div class="cred">Vibe coded by Max Walker and <a href="https://lumo.proton.me">Lumo</a></div>
+  <div class="cred">Need help or have an idea? Max Walker · <a href="mailto:sacredharpminutesapp.1fzxv@slmails.com">email</a></div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/*__APP_JS__*/
+</script>
+</body>
+</html>

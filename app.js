@@ -1,7 +1,6 @@
 /* ---------- book data ---------- */
 const BOOKS = /*__BOOKS__*/;
 // inverse cross-ref: 'KEY-1991' -> [smart 2025 keys]
-// inverse cross-ref: 'KEY-1991' -> [smart 2025 keys]
 const XREF91 = /*__XREF__*/;
 
 /* ---------- state ---------- */
@@ -33,6 +32,10 @@ function load(){
     if(s) state = Object.assign(state, s);
   }catch(e){}
   if(!state.date){ state.date = new Date().toISOString().slice(0,10); }
+  // first run: no saved book selection -> default to SH 2025 (most common book here)
+  if(state.books.length===0 && !localStorage.getItem(LS_KEY)){
+    state.books = ['sh2025'];
+  }
 }
 function save(msg){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(state));
@@ -56,14 +59,11 @@ function parseEntry(raw){
   const mBare = rest.match(/^(\d+)\s*([tTbBaAcB]|bottom)?\s*$/);
   const mNumFirst = rest.match(/^(\d+)\s*([tTbBaAcB]|bottom)?[\s.,;:\-–—/]+(.*)$/);
   const mNumLast  = rest.match(/^(.*?)[\s.,;:\-–—/]+(\d+)\s*([tTbBaAcB]|bottom)?$/);
-  const parseSuf = s => { if(!s) return ''; s=s.toLowerCase(); return s==='bottom'?'b':s; };
-  let num=null, suf='', name='';
+  const parseSuf = s => { if(!s) return ''; s=s.toLowerCase(); return s==='bottom'?'b':s; };  let num=null, suf='', name='';
   if(mBare){ num=mBare[1]; suf=parseSuf(mBare[2]); name=''; }
   else if(mNumFirst && mNumFirst[1]){ num=mNumFirst[1]; suf=parseSuf(mNumFirst[2]); name=(mNumFirst[3]||'').trim(); }
   else if(mNumLast && mNumLast[2]){ name=(mNumLast[1]||'').trim(); num=mNumLast[2]; suf=parseSuf(mNumLast[3]); }
   if(num===null){
-    const mBare2 = rest.match(/^(\d+)\s*([tTbBaAcB]|bottom)?\s*$/);
-    if(mBare2){ return {raw, key:mBare2[1]+parseSuf(mBare2[2]), num:mBare2[1], suf:parseSuf(mBare2[2]), name:null, label}; }
     return {raw, num:null, name:rest||raw, label};
   }
   const key = num + suf;
@@ -115,8 +115,6 @@ function toggleBook(bid){
   bookChipsInit(); render(); save();
 }
 
-function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-
 function delLink(idx){
   const a = document.createElement('a'); a.href='#'; a.textContent='✕';
   a.onclick = (ev)=>{ev.preventDefault(); del_(idx);};
@@ -133,8 +131,9 @@ function render(){
   const ul = document.getElementById('entryList');
   ul.innerHTML='';
   if(state.entries.length===0){
-    ul.innerHTML = '<div class="empty">No songs yet — type “25t Max” below.</div>';
+    ul.innerHTML = '<div class="empty">No songs yet — type “334 Max” below.</div>';
   }
+  const seen = new Set(); // composite match keys already sung, for dup marking
   state.entries.forEach((e,idx)=>{
     const li = document.createElement('li');
     if(e.kind==='break'){
@@ -166,9 +165,9 @@ function render(){
         t.appendChild(nm);
       }
       li.append(numwrap, t, delLink(idx));
-      if(state.entries.slice(0,idx).some(p=>p.match && e.match && p.match.key===e.match.key && p.match.book===e.match.book)){
-        li.style.opacity=.55;
-      }
+      const dupKey = e.match.book + ':' + e.match.key;
+      if(seen.has(dupKey)) li.style.opacity = .55;
+      seen.add(dupKey);
     }
     ul.appendChild(li);
   });

@@ -1,5 +1,9 @@
 # CHANGELOG — Sacred Harp Minutes
 
+## 2026-12-11.11 — UX polish (auto-versioned from the .10 entry; this is the shipped stamp)
+- Default book: first run auto-selects SH 2025 (previously zero selected -> every entry "not found").
+- Examples updated: "25t Max" -> "334 Max" everywhere (placeholders, tests, README, hints); 25t doesn't exist in SH 2025 and XREF91 lacks a 25t-1991 entry.
+- Docs: environment notes (node path, Playwright install) added to README.
 ## 2026-12-11.9 — audit remediation
 - Dead code removed: esc() helper, unused QUICK_HINT_MAX, redundant mBare2 regex branch.
 - Duplicate-entry marking: O(n²) scan replaced with a Set (linear).

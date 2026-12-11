@@ -123,7 +123,7 @@ hr.sep{border:none;border-top:1px dashed var(--border);margin:14px 0}
   <section class="card">
     <h2>Minutes</h2>
     <div class="entrybox">
-      <input type="text" id="quickEntry" placeholder="25t Max   or   Max 25t" autocapitalize="words">
+      <input type="text" id="quickEntry" placeholder="334 Max   or   Max 334" autocapitalize="words">
       <button class="btn" onclick="addQuick()">Add</button>
     </div>
     <div class="saved" id="saveNote"></div>
@@ -146,11 +146,11 @@ hr.sep{border:none;border-top:1px dashed var(--border);margin:14px 0}
   </section>
 </main>
 <div class="dockbar"><div class="inner">
-  <input type="text" id="dockEntry" placeholder="25t Max …" autocapitalize="words" autocomplete="off">
+  <input type="text" id="dockEntry" placeholder="334 Max …" autocapitalize="words" autocomplete="off">
   <button class="btn" onclick="addDock()">Add</button>
 </div></div>
 <footer class="foot">
-  <div>Utah Sacred Harp · build 2026-12-11.9</div>
+  <div>Utah Sacred Harp · build 2026-12-11.11</div>
   <div class="lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> — free to share and adapt with attribution</div>
   <div class="cred">Tune indexes adapted from <a href="https://minutes-tune-names.vercel.app">minutes-tune-names</a></div>
   <div class="cred">Vibe coded by Max Walker and <a href="https://lumo.proton.me">Lumo</a></div>
@@ -193,6 +193,10 @@ function load(){
     if(s) state = Object.assign(state, s);
   }catch(e){}
   if(!state.date){ state.date = new Date().toISOString().slice(0,10); }
+  // first run: no saved book selection -> default to SH 2025 (most common book here)
+  if(state.books.length===0 && !localStorage.getItem(LS_KEY)){
+    state.books = ['sh2025'];
+  }
 }
 function save(msg){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(state));
@@ -216,8 +220,7 @@ function parseEntry(raw){
   const mBare = rest.match(/^(\d+)\s*([tTbBaAcB]|bottom)?\s*$/);
   const mNumFirst = rest.match(/^(\d+)\s*([tTbBaAcB]|bottom)?[\s.,;:\-–—/]+(.*)$/);
   const mNumLast  = rest.match(/^(.*?)[\s.,;:\-–—/]+(\d+)\s*([tTbBaAcB]|bottom)?$/);
-  const parseSuf = s => { if(!s) return ''; s=s.toLowerCase(); return s==='bottom'?'b':s; };
-  let num=null, suf='', name='';
+  const parseSuf = s => { if(!s) return ''; s=s.toLowerCase(); return s==='bottom'?'b':s; };  let num=null, suf='', name='';
   if(mBare){ num=mBare[1]; suf=parseSuf(mBare[2]); name=''; }
   else if(mNumFirst && mNumFirst[1]){ num=mNumFirst[1]; suf=parseSuf(mNumFirst[2]); name=(mNumFirst[3]||'').trim(); }
   else if(mNumLast && mNumLast[2]){ name=(mNumLast[1]||'').trim(); num=mNumLast[2]; suf=parseSuf(mNumLast[3]); }
@@ -289,7 +292,7 @@ function render(){
   const ul = document.getElementById('entryList');
   ul.innerHTML='';
   if(state.entries.length===0){
-    ul.innerHTML = '<div class="empty">No songs yet — type “25t Max” below.</div>';
+    ul.innerHTML = '<div class="empty">No songs yet — type “334 Max” below.</div>';
   }
   const seen = new Set(); // composite match keys already sung, for dup marking
   state.entries.forEach((e,idx)=>{
