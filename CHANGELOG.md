@@ -1,5 +1,11 @@
 # CHANGELOG — Sacred Harp Minutes
 
+## 2026-12-11.9 — audit remediation
+- Dead code removed: esc() helper, unused QUICK_HINT_MAX, redundant mBare2 regex branch.
+- Duplicate-entry marking: O(n²) scan replaced with a Set (linear).
+- test_parser_harness.js: parser tests now run the REAL app.js under node (userland node installed at ~/.local/opt/node) — 12 cases + resolve/xref checks ALL PASS. Python-port tests kept as fallback.
+- test_render.py added: headless-Chromium end-to-end render test (build stamp, chips, entries, error/note/break rows, delete, new-singing, localStorage) — RENDER PASS.
+- Findings logged during test-writing: (1) "25t" does not exist in SH2025 (25a/b/c) and XREF91 lacks a 25t-1991 entry — README example predates the 2025 book; (2) fresh state with no book selected marks ALL entries "not found" — first-run UX sharp edge, consider defaulting to SH2025 selected.
 ## 2026-12-11.8 — restructured release
 - Source split: src/template.html + src/app.js + src/books.json + src/xref91.json → tools/build.py renders the artifact. The built HTML is now a build output, not hand-edited.
 - Hardened: all entry/stats rendering converted from innerHTML string-building to DOM textContent (eliminates persistent-XSS class from saved entries).
