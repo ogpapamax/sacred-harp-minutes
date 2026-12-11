@@ -11,8 +11,8 @@ REPO="ogpapamax/sacred-harp-minutes"
 MSG="$1"
 
 git init -q -b main 2>/dev/null || true
-git config user.name "papamax"
-git config user.email "sacredharpminutesapp.9iiep@simplelogin.com"
+git config user.name "ogpapamax"
+git config user.email "ogpapamax@users.noreply.github.com"
 git add -A
 git commit -q -m "$MSG" 2>/dev/null || echo "nothing to commit"
 git remote remove origin 2>/dev/null || true
