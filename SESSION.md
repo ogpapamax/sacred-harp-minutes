@@ -1,5 +1,20 @@
 # SESSION INSTRUCTIONS — read this FIRST, before anything else
 
+## 0. STARTUP CONTRACT — do this before ANY work
+After reading this file, output a STARTUP REPORT answering these four facts, then WAIT
+for the user to say "go" (or similar) before doing anything else:
+
+1. **Current build stamp** and sw-cache version (from CHANGELOG.md top entry and sw.js).
+2. **The five book names and tune counts** (from src/books.json), plus total tunes and xref entries.
+3. **The test-gate commands** that must pass before any commit, and which need node.
+4. **The two hard rules**: how singing-minutes.html may be changed, and what must be bumped on every deploy.
+
+Any wrong or missing answer means you haven't actually read the files — go back and re-read.
+Skipping this report or bluffing an answer is a contract violation; the user should paste
+this section back at you.
+
+---
+
 You (the assistant) are resuming work on the Sacred Harp Minutes app. Follow this file
 top to bottom before doing anything else. Last updated: 2026-12-11 (build 2026-12-11.11).
 
