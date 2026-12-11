@@ -1,8 +1,9 @@
 import re, json
 html = open('singing-minutes.html').read()
 assert '__BOOKS__' not in html
-for probe in ['The Sacred Harp (2025)','The Sacred Harp (Cooper, 2012)','Christian Harmony (2010)','The Shenandoah Harmony','Valley Pocket Harmonist','The Sacred Harp (1991)']:
+for probe in ['The Sacred Harp (2025)','The Sacred Harp (Cooper, 2012)','Christian Harmony (2010)','The Shenandoah Harmony','Valley Pocket Harmonist']:
     assert probe in html, probe
+assert 'The Sacred Harp (1991)' not in html  # dropped in build 2026-12-11.7
 
 def grab_block(marker):
     i = html.index(marker)
@@ -22,11 +23,9 @@ def grab_block(marker):
         j+=1
 
 # extract each data object and XREF91, all pure JSON
-datas = re.findall(r'data: ', html)
 blocks = []
 for m in re.finditer(r'data: ', html):
     start = html.index('{', m.end()-1)
-    # brace scan
     depth=0; j=start; instr=False
     while True:
         c=html[j]
@@ -42,11 +41,12 @@ for m in re.finditer(r'data: ', html):
         j+=1
     blocks.append(json.loads(html[start:j+1]))
 print('book blocks parsed:', len(blocks), [len(b) for b in blocks])
+assert len(blocks) == 5
 x = json.loads(grab_block('const XREF91 = '))
 print('xref entries:', len(x))
 assert x.get('330b-1991')
 b2025 = blocks[0]
 assert b2025['225b'] == 'Christmas Anthem'
-assert blocks[2]['594'].startswith('National Blessings')
-assert blocks[5]['1'] == "Agur's Wish"
+assert blocks[1]['594'].startswith('National Blessings')
+assert blocks[4]['1'] == "Agur's Wish"
 print('SMOKE PASS')
