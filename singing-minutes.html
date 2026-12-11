@@ -27,6 +27,8 @@ header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#ff
 header h1{font-size:1.35rem;font-weight:700;letter-spacing:.3px}
 header .sub{font-size:.78rem;opacity:.85;margin-top:2px}
 main{max-width:720px;margin:0 auto;padding:14px 12px}
+@media(max-width:720px){header{position:static;border-radius:0;padding:12px 16px 10px}
+  header h1{font-size:1.2rem}header .sub{font-size:.72rem}}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;
  padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(20,25,60,.06)}
 .card h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:10px}
@@ -60,7 +62,8 @@ ul.list li{display:grid;grid-template-columns:minmax(4.5em,auto) 1fr auto;
 ul.list li:last-child{border-bottom:none}
 li.span{grid-template-columns:1fr auto}
 li .num,li .tune,li .name{text-align:left;justify-self:start}
-li a{justify-self:end;white-space:nowrap}
+li a{justify-self:end;white-space:nowrap;color:var(--accent);text-decoration:none;padding:2px 8px;font-size:1.05rem;border-radius:8px}
+li.err a{color:#fff;background:var(--bad);font-weight:700}
 .num .booktag{margin-right:6px}
 .num{font-weight:700;white-space:nowrap}
 .num a{color:var(--muted);text-decoration:none;margin-left:6px;font-weight:400}
@@ -147,7 +150,7 @@ hr.sep{border:none;border-top:1px dashed var(--border);margin:14px 0}
   <button class="btn" onclick="addDock()">Add</button>
 </div></div>
 <footer class="foot">
-  <div>Utah Sacred Harp · build 2026-12-11.3</div>
+  <div>Utah Sacred Harp · build 2026-12-11.4</div>
   <div class="lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> — free to share and adapt with attribution</div>
   <div class="cred">Tune indexes adapted from <a href="https://minutes-tune-names.vercel.app">minutes-tune-names</a></div>
   <div class="cred">Vibe coded by Max Walker and <a href="https://lumo.proton.me">Lumo</a></div>
