@@ -1,6 +1,6 @@
 /* Sacred Harp Minutes — offline service worker.
    Bump the version suffix in CACHE_NAME after each deploy so clients refresh. */
-const CACHE_NAME = "shm-cache-v9";
+const CACHE_NAME = "shm-cache-v13";
 const PRECACHE = ["./", "./singing-minutes.html"];
 
 self.addEventListener("install", (e) => {
