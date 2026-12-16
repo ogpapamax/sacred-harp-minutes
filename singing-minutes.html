@@ -148,7 +148,7 @@ hr.sep{border:none;border-top:1px dashed var(--border);margin:14px 0}
   </section>
 </main>
 <footer class="foot">
-  <div>Utah Sacred Harp · build 2026-12-16.6</div>
+  <div>Utah Sacred Harp · build 2026-12-16.7</div>
   <div class="lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> — free to share and adapt with attribution</div>
   <div class="cred">Tune indexes adapted from <a href="https://minutes-tune-names.vercel.app">minutes-tune-names</a></div>
   <div class="cred">Vibe coded by Max Walker and <a href="https://lumo.proton.me">Lumo</a></div>
@@ -521,9 +521,14 @@ function buildFasola(){
   const header = buildFasolaHeader();
   const blocks = buildFasolaBlocks();
   const unresolved = state.entries.filter(e=>e.kind!=='break' && e.num!==null && !e.match && !e.handout);
+  const handouts = state.entries.filter(e=>e.handout);
   let trailer = '';
+  if(handouts.length){
+    trailer += '\n\n--- handouts — not in the book; secretary decides how to include ---\n' +
+      handouts.map(e=>'HANDOUT: ' + (e.name || e.raw)).join('\n');
+  }
   if(unresolved.length){
-    trailer = '\n\n--- unresolved — fix before submitting ---\n' +
+    trailer += (trailer ? '\n\n' : '') + '--- unresolved — fix before submitting ---\n' +
       unresolved.map(e=>'FIX: ' + e.key + (e.name? ' — '+e.name : '')).join('\n');
   }
   return pre + header + '\n\n' + blocks + trailer;
