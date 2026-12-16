@@ -145,7 +145,7 @@ hr.sep{border:none;border-top:1px dashed var(--border);margin:14px 0}
   </section>
 </main>
 <footer class="foot">
-  <div>Utah Sacred Harp · build 2026-12-11.16</div>
+  <div>Utah Sacred Harp · build 2026-12-16.3</div>
   <div class="lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> — free to share and adapt with attribution</div>
   <div class="cred">Tune indexes adapted from <a href="https://minutes-tune-names.vercel.app">minutes-tune-names</a></div>
   <div class="cred">Vibe coded by Max Walker and <a href="https://lumo.proton.me">Lumo</a></div>
@@ -438,16 +438,21 @@ function bookPhrase(){
 function buildIntro(){
   const singers = new Set(state.entries.filter(e=>e.name).map(e=>normName(e.name))).size;
   const n = state.entries.filter(e=>e.kind!=='break' && e.num!==null).length;
+  // optional setup fields: only appear if populated — no placeholders in output
+  const eventBit = state.eventName ? '*' + state.eventName + '* — ' : '';
   const durBit = state.duration ? ' in ' + state.duration : '';
-  const s1 = (state.eventName ? '*'+state.eventName+'*'+' — ' : '') +
-    'On '+niceDate(state.date)+', '+singers+' singers sang '+n+' songs'+durBit+' at '+(state.loc||'[location]')+'.';
+  const locBit = state.loc ? ' at ' + state.loc : '';
+  // with host: "On <date>, <host> hosted 6 singers who sang 19 songs..."
+  // without:  "On <date>, 6 singers sang 19 songs..."
+  const hostBit = state.host ? state.host + ' hosted ' : '';
+  const verbBit = state.host ? 'singers who sang ' : 'singers sang ';
+  const s1 = eventBit + 'On ' + niceDate(state.date) + ', ' + hostBit + singers + ' ' +
+    verbBit + n + ' songs' + durBit + locBit + '.';
+  // keyers and books are standalone sentences
   const bits = [];
-  const bp = bookPhrase().replace(/^from /,'from ');
-  if(state.host) bits.push('Hosted by '+state.host);
-  if(state.books.length) bits.push('We sang '+bp);
-  if(state.keyers) bits.push(state.keyers+' keyed');
-  const s2 = bits.join('; ');
-  return s1 + (s2? ' '+s2+'.':'');
+  if(state.keyers) bits.push(state.keyers + ' keyed');
+  if(state.books.length) bits.push('We sang ' + bookPhrase());
+  return s1 + (bits.length ? ' ' + bits.join('. ') + '.' : '');
 }
 function buildList(){
   return state.entries.map(e=>{
@@ -501,21 +506,10 @@ document.getElementById('fDuration').addEventListener('input', e=>{ state.durati
 document.getElementById('fHost').addEventListener('input', e=>{ state.host=e.target.value; save(); });
 
 load(); bookChipsInit(); render(); rotatePlaceholders();
-/* iOS keyboard: visual viewport doesn't resize, so slide sticky entrybox above it */
-const _entrybox = document.querySelector('.entrybox');
-if (window.visualViewport) {
-  const vv = window.visualViewport;
-  const kbShift = () => {
-    const overlap = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-    _entrybox.style.transform = overlap > 0 ? `translateY(-${overlap}px)` : '';
-  };
-  vv.addEventListener('resize', kbShift);
-  vv.addEventListener('scroll', kbShift);
-}
-document.getElementById('quickEntry').addEventListener('focus', () => {
-  const last = document.querySelector('#entryList li:last-of-type');
-  if (last) setTimeout(() => last.scrollIntoView({block:'nearest', behavior:'smooth'}), 250);
-});
+/* Keyboard: no dynamic positioning. The entry bar is position:sticky bottom:0;
+   browsers scroll the focused input into view themselves and keep it visible
+   over the keyboard. The old visualViewport translateY hack fought the native
+   behavior (bar slid away mid-typing while scrolling) — removed after field test. */
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
