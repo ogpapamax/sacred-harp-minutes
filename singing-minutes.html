@@ -148,7 +148,7 @@ hr.sep{border:none;border-top:1px dashed var(--border);margin:14px 0}
   </section>
 </main>
 <footer class="foot">
-  <div>Utah Sacred Harp · build 2026-12-16.7</div>
+  <div>Utah Sacred Harp · build 2026-12-16.8</div>
   <div class="lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> — free to share and adapt with attribution</div>
   <div class="cred">Tune indexes adapted from <a href="https://minutes-tune-names.vercel.app">minutes-tune-names</a></div>
   <div class="cred">Vibe coded by Max Walker and <a href="https://lumo.proton.me">Lumo</a></div>
@@ -478,7 +478,13 @@ function buildList(){
     return (e.label? e.label+' ' : '') + (tag? tag+' ' : '') + e.match.key + ', ' + tunename + (e.name? ' - '+e.name : '');
   }).join('\n');
 }
-function buildFB(){ return buildIntro() + '\n\n' + buildList(); }
+function buildFB(){ return buildIntro() + '\n\n' + buildList() + '\n\n' + buildOutro(); }
+/* ---------- FB outro: standing invitation, appended after the song list ---------- */
+function buildOutro(){
+  return "Thank you for singing with us! If you're new to Sacred Harp, visit https://www.utahsacredharp.org/ " +
+    "or join our Facebook group at https://www.facebook.com/groups/utahsacredharpsingers " +
+    "— we hold singings somewhere along the Wasatch Front nearly every week.";
+}
 /* ---------- Fasola-blocks export: song tracking only, front matter as notes ----------
    For multi-session events (convention/all-day), each session is captured as its own
    singing; the event secretary splices these blocks into the fasola.org submission. */
